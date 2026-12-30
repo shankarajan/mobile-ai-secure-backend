@@ -31,21 +31,9 @@ python -m examples.demo
 
 ![Workflow from a mobile app, through a hosted endpoint and its checks, to a cloud model](docs/architecture.svg)
 
-```mermaid
-sequenceDiagram
-    participant App as Mobile app
-    participant GW as This backend
-    participant M as Cloud model
-    App->>GW: App Check token, user token, template name, input
-    GW->>GW: Is it the real app?
-    GW->>GW: Is the user signed in?
-    GW->>GW: Known template, sensible size?
-    GW->>GW: Hold tokens from the daily budget
-    GW->>M: Server prompt and user input
-    M-->>GW: Answer and token count
-    GW->>GW: Correct the budget, write the audit record
-    GW-->>App: Answer only
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fmobile-ai-secure-backend%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fmobile-ai-secure-backend%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![What happens to each request, as a flowchart](docs/workflow.svg)
 
 The app sends the **name** of a prompt, never the prompt. You can change prompts without an app release, and nobody can read or replace them from the app.
 
@@ -149,7 +137,7 @@ mobile-ai-secure-backend/
 │   └── models.py       Gemini, Azure OpenAI, Bedrock
 ├── examples/           demo and prompt templates
 ├── tests/
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 ├── Dockerfile
 └── requirements.txt
 ```
@@ -176,4 +164,4 @@ Issues and pull requests are welcome. Please leave out keys, tokens and anything
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
